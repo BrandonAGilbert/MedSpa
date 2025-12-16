@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grolar Compliance - Med Spa Compliance Experts</title>
+    <meta name="description" content="Is your med spa compliant? Our $497 Compliance Diagnostic identifies hidden risks and provides a clear roadmap to protect your practice from fines and liability.">
+    
+    <!-- Google Fonts: Montserrat (Headings) & Lato (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Theming --- */
+        :root {
+            --primary-color: #005A9C;
+            --secondary-color: #0074D9;
+            --accent-color: #7FDBFF;
+            --dark-color: #2C3E50;
+            --light-color: #F8F9FA;
+            --text-color: #34495E;
+            --heading-font: 'Montserrat', sans-serif;
+            --body-font: 'Lato', sans-serif;
+        }
+
+        /* --- General Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 2.5rem; }
+        h3 { font-size: 1.5rem; color: var(--primary-color); }
+        p { margin-bottom: 1rem; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: var(--secondary-color); }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        /* --- Utility Classes --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .section-padding {
+            padding: 6rem 0;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--heading-font);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .main-nav ul {
+            display: flex;
+        }
+        .main-nav ul li {
+            margin-left: 2rem;
+        }
+        .main-nav ul li a {
+            color: var(--dark-color);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .main-nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        .main-nav .cta-button {
+            margin-left: 2rem;
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            background: linear-gradient(rgba(0, 90, 156, 0.7), rgba(0, 90, 156, 0.7)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #home h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        #home p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        .hero-buttons .btn {
+            margin: 0.5rem;
+        }
+
+        /* --- Services Section --- */
+        #services {
+            background: var(--light-color);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            margin-top: 0;
+        }
+        .service-card .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        .service-card .features-list {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+        .service-card .features-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- The Risk Section (Accordion) --- */
+        .risk-item {
+            background: #fff;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .risk-header {
+            padding: 1.5rem;
+            background: var(--primary-color);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        .risk-header:hover {
+            background: var(--secondary-color);
+        }
+        .risk-header h3 {
+            margin: 0;
+            color: #fff;
+        }
+        .risk-header .icon {
+            transition: transform 0.3s ease;
+        }
+        .risk-item.active .risk-header .icon {
+            transform: rotate(180deg);
+        }
+        .risk-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            padding: 0 1.5rem;
+        }
+        .risk-item.active .risk-content {
+            max-height: 500px; /* Arbitrary large value */
+            padding: 1.5rem;
+        }
+        
+        .risk-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .risk-cta h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+
+        /* --- About Section --- */
+        #about .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        #about img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            background: var(--light-color);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .contact-form .form-group {
+            margin-bottom: 1rem;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .contact-info {
+            font-size: 1.1rem;
+        }
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+        .form-message {
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+        }
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .main-footer .social-icons a {
+            color: #fff;
+            margin: 0 0.5rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .main-nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #fff;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            .main-nav ul.nav-active {
+                display: flex;
+            }
+            .main-nav ul li {
+                margin: 0;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            .main-nav ul li a {
+                display: block;
+                padding: 1rem;
+            }
+            .main-nav .cta-button {
+                margin-left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+            }
+            #about .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#home" class="logo">Grolar Compliance</a>
+            <nav class="main-nav">
+                <ul id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#the-risk">The Risk</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="cta-button"><a href="#contact" class="btn">Book Diagnostic ($497)</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars fa-2x"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="hero-content">
+                <h1>Don't Risk Your Practice on a Guess.</h1>
+                <p>One compliance failure can lead to devastating fines, license suspension, or a ruined reputation. Our expert assessment provides the clarity and action plan you need to operate with confidence.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Book Your Diagnostic ($497)</a>
+                    <a href="#the-risk" class="btn btn-secondary">Understand the Risks</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section-padding">
+            <div class="container">
+                <h2>Your First Step to Total Compliance</h2>
+                <div class="services-grid" id="services-container">
+                    <!-- Service cards will be dynamically inserted here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- The Risk Section -->
+        <section id="the-risk" class="section-padding">
+            <div class="container">
+                <h2>The High Cost of Ignoring Compliance</h2>
+                <p style="text-align:center; max-width:800px; margin: 0 auto 2rem auto;">In the aesthetic industry, the risks are more than just fines. They threaten your license, your reputation, and the future of your business. Understanding these risks is the first step to mitigating them.</p>
+                
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <h3><i class="fas fa-shield-virus"></i> HIPAA Violations & Data Breaches</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="risk-content">
+                        <p><strong>The Risk:</strong> Improper handling of Protected Health Information (PHI).</p>
+                        <p><strong>The Consequence:</strong> Fines ranging from $100 to $50,000 per violation, mandatory breach notification, and devastating loss of client trust.</p>
+                    </div>
+                </div>
+
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <h3><i class="fas fa-gavel"></i> Regulatory & State Board Fines</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="risk-content">
+                        <p><strong>The Risk:</strong> Operating outside the scope of practice for staff, improper medical direction, or non-compliant advertising.</p>
+                        <p><strong>The Consequence:</strong> Hefty fines from state medical boards, probation, or even license revocation.</p>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <h3><i class="fas fa-user-md"></i> Malpractice & Liability</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="risk-content">
+                        <p><strong>The Risk:</strong> Inadequate consent forms, poor record-keeping, or untrained staff.</p>
+                        <p><strong>The Consequence:</strong> Increased vulnerability to malpractice lawsuits, higher insurance premiums, and costly legal battles.</p>
+                    </div>
+                </div>
+
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <h3><i class="fas fa-hard-hat"></i> OSHA & Safety Violations</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="risk-content">
+                        <p><strong>The Risk:</strong> Improper handling of hazardous materials, sharps, or lack of a bloodborne pathogen plan.</p>
+                        <p><strong>The Consequence:</strong> Federal fines and creating an unsafe environment for both your valued clients and dedicated staff.</p>
+                    </div>
+                </div>
+                
+                <div class="risk-cta">
+                    <h3>Don't wait for a crisis to find you.</h3>
+                    <p>Take a proactive step to protect your business, your staff, and your clients today.</p>
+                    <a href="#contact" class="btn">Identify Your Risks Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <h2>The Med Spa Compliance Experts</h2>
+                <div class="about-content">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Professionals discussing compliance">
+                    <div>
+                        <h3>Our Mission</h3>
+                        <p>To empower med spa owners and managers with the tools and knowledge they need to operate with confidence, ensuring they can focus on what they do best: helping their clients.</p>
+                        <h3>Who We Are</h3>
+                        <p>Grolar Compliance was founded by a team of healthcare compliance experts who saw a critical need for specialized services in the growing medical spa industry. We aren't generalists; we live and breathe med spa regulations. We combine deep industry knowledge with a practical, partnership-driven approach.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2>Book Your Compliance Diagnostic</h2>
+                <p style="text-align:center; margin-bottom: 2rem;">Fill out the form below to book your Med Spa Compliance Diagnostic for <strong>$497</strong> and take the first step towards protecting your practice.</p>
+                <div class="contact-wrapper">
+                    <div class="contact-form">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="practice-name">Practice Name</label>
+                                <input type="text" id="practice-name" name="practice-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message (Optional)</label>
+                                <textarea id="message" name="message" rows="5"></textarea>
+                            </div>
+                            <button type="submit" class="btn">Book My Diagnostic</button>
+                        </form>
+                        <div id="form-message" class="form-message"></div>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Get in Touch Directly</h3>
+                        <p><i class="fas fa-envelope"></i> info@grolartechnology.com</p>
+                        <p><i class="fas fa-phone"></i> 650.452.4040</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 3348 Peachtree Rd. NE Suite 700<br>Atlanta, GA 30326</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="social-icons">
+                <!-- Add social media links here if needed -->
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-linkedin fa-2x"></i></a>
+            </div>
+            <p>&copy; 2024 Grolar Compliance. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Data stored in JSON format ---
+            const servicesData = [
+                {
+                    title: 'Med Spa Compliance Diagnostic',
+                    price: '$497',
+                    bestFor: 'New med spas or those wanting a quick, affordable snapshot of their compliance health.',
+                    features: [
+                        'Initial discovery call to understand your practice.',
+                        'Review of your key policies and procedures.',
+                        'Summary report identifying the top 3-5 areas of highest risk.',
+                        'Practical, initial recommendations to get started.'
+                    ],
+                    ctaText: 'Book Now'
+                },
+                {
+                    title: 'Full Med Spa Risk & Compliance Assessment',
+                    price: 'Starting at $1,250',
+                    bestFor: 'Established practices seeking a comprehensive evaluation to ensure full regulatory adherence.',
+                    features: [
+                        'On-site or virtual visit and comprehensive audit.',
+                        'In-depth analysis of patient flow, documentation, marketing, and HR.',
+                        'Detailed report covering all aspects of HIPAA, OSHA, and state board regulations.',
+                        'A prioritized, actionable roadmap to achieve 100% compliance.'
+                    ],
+                    ctaText: 'Inquire About This Service'
+                },
+                {
+                    title: 'Implementation & Ongoing Support',
+                    price: 'Custom Quote',
+                    bestFor: 'Practices that want expert guidance implementing changes and staying compliant as regulations evolve.',
+                    features: [
+                        'Hands-on help to put the assessment plan into action.',
+                        'Ongoing support, policy updates, and audits for continuous peace of mind.',
+                        'Dedicated compliance expert on retainer.',
+                        'Staff training and workshops.'
+                    ],
+                    ctaText: 'Get a Custom Quote'
+                }
+            ];
+
+            // --- DOM Elements ---
+            const servicesContainer = document.getElementById('services-container');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            const riskItems = document.querySelectorAll('.risk-item');
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            // --- Dynamically Generate Service Cards from JSON data ---
+            function renderServices() {
+                servicesContainer.innerHTML = servicesData.map(service => `
+                    <div class="service-card">
+                        <h3>${service.title}</h3>
+                        <p class="price">${service.price}</p>
+                        <p><em>${service.bestFor}</em></p>
+                        <ul class="features-list">
+                            ${service.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                        <a href="#contact" class="btn">${service.ctaText}</a>
+                    </div>
+                `).join('');
+            }
+
+            // --- Mobile Navigation Toggle ---
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+            });
+
+            // --- Accordion for "The Risk" Section ---
+            riskItems.forEach(item => {
+                const header = item.querySelector('.risk-header');
+                header.addEventListener('click', () => {
+                    // Close other open items
+                    riskItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // --- Contact Form Handling ---
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+                
+                // Simple validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const practiceName = document.getElementById('practice-name').value;
+
+                if (name === '' || email === '' || practiceName === '') {
+                    showMessage('Please fill in all required fields.', 'error');
+                } else {
+                    // In a real application, you would send the data to a server here.
+                    // For this demo, we'll just show a success message.
+                    showMessage('Thank you for booking your Med Spa Compliance Diagnostic. A member of our team will contact you shortly to finalize the details and schedule your assessment.', 'success');
+                    contactForm.reset();
+                }
+            });
+
+            function showMessage(text, type) {
+                formMessage.textContent = text;
+                formMessage.className = `form-message ${type}`; // Add 'success' or 'error' class
+                formMessage.style.display = 'block';
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 7000); // Hide message after 7 seconds
+            }
+
+            // --- Initial Render ---
+            renderServices();
+        });
+    </script>
+</body>
+</html>
